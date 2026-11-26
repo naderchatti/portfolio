@@ -1,23 +1,16 @@
+import type { ReactNode } from 'react';
 import type { Metadata, Viewport } from 'next';
-import { notFound } from 'next/navigation';
-import '../globals.css';
-import { fontVariables } from '../fonts';
+import { fontVariables } from '@/app/fonts';
 import { ThemeProvider } from '@/components/theme-provider';
 import { SiteHeader } from '@/components/site-header';
 import { SiteFooter } from '@/components/site-footer';
 import { Lightbox } from '@/components/media/lightbox';
 import { t } from '@/content/types';
 import { uiMedia } from '@/content/ui-media';
-import { getMessages, isLocale, locales } from '@/lib/i18n';
+import { getMessages, localeHref, pageAlternates, type Locale } from '@/lib/i18n';
 import { site } from '@/lib/site';
 
-export const dynamicParams = false;
-
-export function generateStaticParams() {
-  return locales.map((lang) => ({ lang }));
-}
-
-export const viewport: Viewport = {
+export const localeViewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
   colorScheme: 'light dark',
@@ -27,9 +20,8 @@ export const viewport: Viewport = {
   ],
 };
 
-export async function generateMetadata({ params }: LayoutProps<'/[lang]'>): Promise<Metadata> {
-  const { lang } = await params;
-  if (!isLocale(lang)) return {};
+/** Site-wide metadata for one locale's root layout (`app/(en)/layout.tsx`, `app/(fr)/fr/layout.tsx`). */
+export function localeRootMetadata(lang: Locale): Metadata {
   const messages = getMessages(lang);
   const image = { url: `/og/${lang}/home.png`, width: 1200, height: 630, alt: messages.meta.title };
 
@@ -37,17 +29,14 @@ export async function generateMetadata({ params }: LayoutProps<'/[lang]'>): Prom
     metadataBase: new URL(site.url),
     title: { default: messages.meta.title, template: `%s — ${site.name}` },
     description: messages.meta.description,
-    alternates: {
-      canonical: `/${lang}/`,
-      languages: { en: '/en/', fr: '/fr/', 'x-default': '/' },
-    },
+    alternates: pageAlternates(lang, '/'),
     openGraph: {
       type: 'website',
       siteName: site.name,
       locale: lang === 'fr' ? 'fr_FR' : 'en_US',
       title: messages.meta.title,
       description: messages.meta.description,
-      url: `/${lang}/`,
+      url: localeHref(lang, '/'),
       images: [image],
     },
     twitter: {
@@ -59,9 +48,8 @@ export async function generateMetadata({ params }: LayoutProps<'/[lang]'>): Prom
   };
 }
 
-export default async function LocaleLayout({ children, params }: LayoutProps<'/[lang]'>) {
-  const { lang } = await params;
-  if (!isLocale(lang)) notFound();
+/** The `<html>` shell shared by both locales; each locale has its own root layout so `lang` is static. */
+export function LocaleRoot({ lang, children }: { lang: Locale; children: ReactNode }) {
   const messages = getMessages(lang);
 
   return (

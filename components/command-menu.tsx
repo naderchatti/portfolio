@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useSyncExternalStore } from 'react';
 import { Search } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { SearchDialog } from '@/components/search/search-dialog';
@@ -14,13 +14,23 @@ type CommandMenuProps = {
   className?: string;
 };
 
+const subscribe = () => () => {};
+const isApple = () => /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);
+
+/** `⌘K` on Apple platforms, `Ctrl K` elsewhere (`⌘K` during prerender, corrected after hydration). */
+function useShortcutLabel(): string {
+  const apple = useSyncExternalStore(subscribe, isApple, () => true);
+  return apple ? '⌘K' : 'Ctrl K';
+}
+
 /**
- * Site search and quick actions (⌘K / Ctrl+K). The desktop trigger shows the shortcut;
- * phones get an icon button in the header instead. The index loads on first open.
+ * Site search and quick actions (⌘K / Ctrl+K): a search icon button, with the shortcut beside the icon
+ * from `sm` up. The index loads on first open.
  */
 export function CommandMenu({ locale, messages, className }: CommandMenuProps) {
   const [open, setOpen] = useState(false);
   const strings = getSearchStrings(locale);
+  const shortcut = useShortcutLabel();
 
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
@@ -35,31 +45,22 @@ export function CommandMenu({ locale, messages, className }: CommandMenuProps) {
 
   return (
     <>
-      <button
-        type="button"
-        onClick={() => setOpen(true)}
-        aria-label={strings.open}
-        aria-keyshortcuts="Meta+K Control+K"
-        className={cn(
-          'hidden h-9 items-center gap-2 rounded-lg border bg-card pr-1.5 pl-3 text-[13px] text-muted-foreground transition-colors hover:bg-secondary sm:inline-flex min-[900px]:w-[200px]',
-          className
-        )}
-      >
-        <Search className="size-3.5" aria-hidden="true" />
-        <span className="hidden flex-1 text-left min-[900px]:inline">{strings.trigger}</span>
-        <kbd className="rounded border bg-secondary px-1.5 font-mono text-[11px] leading-[1.4] font-medium text-muted-foreground">
-          ⌘K
-        </kbd>
-      </button>
       <Button
         type="button"
         variant="outline"
-        size="icon"
         onClick={() => setOpen(true)}
         aria-label={strings.open}
-        className="size-11 sm:hidden"
+        aria-keyshortcuts="Meta+K Control+K"
+        title={`${strings.open} (${shortcut})`}
+        className={cn('size-11 gap-1.5 px-0 sm:h-9 sm:w-auto sm:px-2.5', className)}
       >
         <Search aria-hidden="true" />
+        <kbd
+          aria-hidden="true"
+          className="hidden font-mono text-[11px] leading-none font-medium text-muted-foreground sm:inline"
+        >
+          {shortcut}
+        </kbd>
       </Button>
       <SearchDialog open={open} onOpenChange={setOpen} locale={locale} messages={messages} strings={strings} />
     </>

@@ -5,7 +5,7 @@ export type ProjectStatus = 'launching-soon' | 'live' | 'in-development' | 'arch
 
 type ProjectMedia =
   /** One wide screenshot, with an optional light-theme variant shown in light mode. */
-  | { kind: 'landing'; dark: MediaName; light?: MediaName; caption: Text }
+  | { kind: 'landing'; dark: MediaName; light?: MediaName }
   /** A row of phone screenshots. */
   | { kind: 'screens'; items: readonly MediaName[] };
 
@@ -79,7 +79,6 @@ export const projects: readonly Project[] = [
       kind: 'landing',
       dark: 'ugckit-landing',
       light: 'ugckit-landing-light',
-      caption: { en: 'ugckit.ai · landing', fr: 'ugckit.ai · accueil' },
     },
     credit: builtAtChtprk,
     link: { href: 'https://ugckit.ai', label: 'ugckit.ai' },
@@ -117,7 +116,6 @@ export const projects: readonly Project[] = [
       kind: 'landing',
       dark: 'chtprk-landing',
       light: 'chtprk-landing-light',
-      caption: { en: 'chtprk.com · landing', fr: 'chtprk.com · accueil' },
     },
     credit: {
       before: { en: 'Co-founded with ', fr: 'Cofondé avec ' },
@@ -184,7 +182,6 @@ export const projects: readonly Project[] = [
     media: {
       kind: 'landing',
       dark: 'egov-desktop',
-      caption: { en: 'Web · Android · iOS', fr: 'Web · Android · iOS' },
     },
   },
 ];

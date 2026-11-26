@@ -7,7 +7,7 @@ type EducationProps = { lang: Locale; messages: Messages };
 
 export function Education({ lang, messages }: EducationProps) {
   return (
-    <Section id="education" index="04" title={messages.sections.education.title}>
+    <Section id="education" title={messages.sections.education.title}>
       <ul>
         {education.map((entry) => (
           <li

@@ -8,7 +8,7 @@ import { WiringDiagram } from './wiring-diagram';
 /** Components available to every post. `Figure` and `WiringDiagram` need the locale; `PostVideo` does not. */
 export function mdxComponents(lang: Locale): MDXComponents {
   return {
-    Figure: (props: { name: string; alt?: string }) => <Figure {...props} lang={lang} />,
+    Figure: (props: { name: string; alt?: string; noCaption?: boolean }) => <Figure {...props} lang={lang} />,
     WiringDiagram: (props: { slug: string; alt?: string }) => <WiringDiagram {...props} lang={lang} />,
     PostVideo,
     a: ({ href = '', ...props }: ComponentPropsWithoutRef<'a'>) => {

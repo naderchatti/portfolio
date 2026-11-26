@@ -12,8 +12,7 @@
     "footerNav": "Site"
   },
   "nav": {
-    "built": "Built",
-    "experience": "Experience",
+    "home": "Home",
     "lab": "Lab",
     "log": "Log",
     "uses": "Uses",
@@ -22,7 +21,6 @@
     "closeMenu": "Close menu"
   },
   "command": {
-    "trigger": "Jump to…",
     "open": "Open command menu",
     "title": "Command menu",
     "description": "Jump to a section or change a setting.",
@@ -54,7 +52,6 @@
   },
   "footer": {
     "copyright": "© {year} Nader Chatti",
-    "tagline": "operator@nader ~ exit 0",
     "backToTop": "Back to top",
     "email": "Email",
     "rss": "RSS"
@@ -80,18 +77,14 @@
       "dayNone": "No contributions on {date}"
     },
     "built": {
-      "title": "Products I build and run",
-      "tag": "personal"
+      "title": "Products I build and run"
     },
     "experience": {
-      "title": "Experience",
-      "tag": "professional"
+      "title": "Experience"
     },
     "lab": {
       "title": "The lab",
-      "featured": "Featured builds",
       "explore": "Explore the lab →",
-      "allEntries": "All log entries →",
       "infrastructure": "Infrastructure",
       "builds": "Builds",
       "services": "Self-hosted services",

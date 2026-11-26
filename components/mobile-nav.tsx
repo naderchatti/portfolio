@@ -35,8 +35,7 @@ export function MobileNav({ locale, messages }: MobileNavProps) {
             locale={locale}
             labels={messages.nav}
             onNavigate={() => setOpen(false)}
-            linkClassName="group flex min-h-11 items-center gap-3 rounded-lg px-3 text-[15px] text-muted-foreground hover:bg-secondary hover:text-foreground data-[active]:bg-secondary data-[active]:font-medium data-[active]:text-foreground"
-            indexClassName="font-mono text-xs text-muted-foreground group-data-[active]:text-foreground"
+            linkClassName="flex min-h-11 items-center gap-3 rounded-lg px-3 text-[15px] text-muted-foreground hover:bg-secondary hover:text-foreground data-[active]:bg-secondary data-[active]:font-medium data-[active]:text-foreground"
           />
         </nav>
         <div className="mt-auto flex flex-col gap-4 border-t p-4">

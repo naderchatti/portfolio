@@ -8,7 +8,7 @@ import { t, type Text } from '@/content/types';
 import { getLogStrings } from '@/content/ui-log';
 import { uiLab } from '@/content/ui-lab';
 import { usesIntro, usesSections } from '@/content/uses';
-import { getMessages, type Locale } from '@/lib/i18n';
+import { getMessages, localeHref, type Locale } from '@/lib/i18n';
 import { slugify } from '@/lib/mdx/remark-heading-ids';
 import { getAllPosts, LOG_DIR, RESERVED_IDS } from '@/lib/posts';
 import type { SearchDoc, SearchIndexFile } from '@/lib/search/types';
@@ -100,7 +100,7 @@ async function postDocs(lang: Locale): Promise<SearchDoc[]> {
   for (const post of posts) {
     const raw = await readFile(path.join(LOG_DIR, post.slug, `${lang}.mdx`), 'utf8');
     const { intro, sections } = splitSections(matter(raw).content);
-    const url = `/${lang}/log/${post.slug}/`;
+    const url = localeHref(lang, `/log/${post.slug}/`);
     const fullText = squash([intro, ...sections.map((section) => squash(section.text))]);
     docs.push({
       id: `post:${post.slug}`,
@@ -132,16 +132,16 @@ function pageDocs(lang: Locale): SearchDoc[] {
     {
       id: 'page:home',
       kind: 'page',
-      title: lang === 'fr' ? 'Accueil' : 'Home',
-      url: `/${lang}/`,
-      chips: join([messages.nav.built, messages.nav.experience, messages.sections.education.title, messages.sections.stack.title]),
+      title: messages.nav.home,
+      url: localeHref(lang, '/'),
+      chips: join([messages.sections.built.title, messages.sections.experience.title, messages.sections.education.title, messages.sections.stack.title]),
       body: join([messages.meta.description, messages.home.intro]),
     },
     {
       id: 'page:lab',
       kind: 'page',
       title: t(labIntro.title, lang),
-      url: `/${lang}/lab/`,
+      url: localeHref(lang, '/lab/'),
       chips: join([t(uiLab.infrastructure, lang), t(uiLab.builds, lang), t(uiLab.services, lang), t(uiLab.screens, lang)]),
       body: join([t(labIntro.lead, lang), t(labIntro.summaryLine, lang)]),
     },
@@ -149,14 +149,14 @@ function pageDocs(lang: Locale): SearchDoc[] {
       id: 'page:log',
       kind: 'page',
       title: messages.log.title,
-      url: `/${lang}/log/`,
+      url: localeHref(lang, '/log/'),
       body: messages.log.lead,
     },
     {
       id: 'page:uses',
       kind: 'page',
       title: t(usesIntro.title, lang),
-      url: `/${lang}/uses/`,
+      url: localeHref(lang, '/uses/'),
       chips: join(usesSections.map((section) => t(section.title, lang))),
       body: t(usesIntro.lead, lang),
     },
@@ -169,7 +169,7 @@ function projectDocs(lang: Locale): SearchDoc[] {
     kind: 'project',
     title: project.name,
     parent: t(project.affiliation, lang),
-    url: `/${lang}/#project-${project.slug}`,
+    url: localeHref(lang, `/#project-${project.slug}`),
     chips: join(project.stack),
     body: squash([t(project.summary, lang), ...project.bullets.map((bullet) => `${t(bullet, lang)}.`), t(project.detail, lang)]),
   }));
@@ -181,7 +181,7 @@ function experienceDocs(lang: Locale): SearchDoc[] {
     kind: 'experience',
     title: job.org,
     parent: t(job.role, lang),
-    url: `/${lang}/#experience`,
+    url: localeHref(lang, '/#experience'),
     chips: join(job.stack),
     body: squash([
       t(job.summary, lang),
@@ -192,7 +192,7 @@ function experienceDocs(lang: Locale): SearchDoc[] {
 }
 
 function labDocs(lang: Locale): SearchDoc[] {
-  const lab = `/${lang}/lab/`;
+  const lab = localeHref(lang, '/lab/');
   const opt = (value: Text | undefined) => (value === undefined ? '' : t(value, lang));
   return [
     ...nodes.map(
@@ -247,7 +247,7 @@ function usesDocs(lang: Locale): SearchDoc[] {
   const docs: SearchDoc[] = [];
   for (const section of usesSections) {
     const title = t(section.title, lang);
-    const url = `/${lang}/uses/#${section.id}`;
+    const url = localeHref(lang, `/uses/#${section.id}`);
     const items = section.items.map((item) => ({
       label: t(item.label, lang),
       value: t(item.value, lang) || (item.link ? t(item.link.label, lang) : ''),

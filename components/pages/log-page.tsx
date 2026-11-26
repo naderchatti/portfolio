@@ -1,15 +1,12 @@
 import type { Metadata } from 'next';
-import { notFound } from 'next/navigation';
 import { LogIndex, type LogIndexItem } from '@/components/log/log-index';
 import { PostCard } from '@/components/log/post-card';
 import { getLogStrings } from '@/content/ui-log';
-import { getMessages, isLocale } from '@/lib/i18n';
+import { getMessages, localeHref, pageAlternates, type Locale } from '@/lib/i18n';
 import { getAllPosts } from '@/lib/posts';
 import { site } from '@/lib/site';
 
-export async function generateMetadata({ params }: PageProps<'/[lang]/log'>): Promise<Metadata> {
-  const { lang } = await params;
-  if (!isLocale(lang)) return {};
+export function logMetadata(lang: Locale): Metadata {
   const messages = getMessages(lang);
   const ui = getLogStrings(lang);
   const image = { url: `/og/${lang}/log.png`, width: 1200, height: 630, alt: messages.log.title };
@@ -18,9 +15,8 @@ export async function generateMetadata({ params }: PageProps<'/[lang]/log'>): Pr
     title: messages.log.title,
     description: messages.log.lead,
     alternates: {
-      canonical: `/${lang}/log/`,
-      languages: { en: '/en/log/', fr: '/fr/log/', 'x-default': '/en/log/' },
-      types: { 'application/rss+xml': [{ url: `/${lang}/log/rss.xml`, title: ui.feedTitle }] },
+      ...pageAlternates(lang, '/log/'),
+      types: { 'application/rss+xml': [{ url: localeHref(lang, '/log/rss.xml'), title: ui.feedTitle }] },
     },
     openGraph: {
       type: 'website',
@@ -28,16 +24,14 @@ export async function generateMetadata({ params }: PageProps<'/[lang]/log'>): Pr
       locale: lang === 'fr' ? 'fr_FR' : 'en_US',
       title: messages.log.title,
       description: messages.log.lead,
-      url: `/${lang}/log/`,
+      url: localeHref(lang, '/log/'),
       images: [image],
     },
     twitter: { card: 'summary_large_image', title: messages.log.title, description: messages.log.lead, images: [image.url] },
   };
 }
 
-export default async function LogPage({ params }: PageProps<'/[lang]/log'>) {
-  const { lang } = await params;
-  if (!isLocale(lang)) notFound();
+export async function LogPage({ lang }: { lang: Locale }) {
   const messages = getMessages(lang);
   const ui = getLogStrings(lang);
   const posts = await getAllPosts(lang);
@@ -65,7 +59,7 @@ export default async function LogPage({ params }: PageProps<'/[lang]/log'>) {
         <p className="mx-auto max-w-[620px] text-[17px] text-muted-foreground sm:mx-0">{messages.log.lead}</p>
         <p className="mt-4 font-mono text-xs">
           <a
-            href={`/${lang}/log/rss.xml`}
+            href={localeHref(lang, '/log/rss.xml')}
             className="inline-flex min-h-11 items-center text-muted-foreground underline underline-offset-4 hover:text-foreground sm:min-h-0"
           >
             {ui.rss}

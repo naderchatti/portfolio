@@ -7,7 +7,7 @@ type StackProps = { lang: Locale; messages: Messages };
 
 export function Stack({ lang, messages }: StackProps) {
   return (
-    <Section id="stack" index="05" title={messages.sections.stack.title}>
+    <Section id="stack" title={messages.sections.stack.title}>
       <ul className="grid grid-cols-1 gap-3 sm:grid-cols-[repeat(auto-fit,minmax(300px,1fr))]">
         {stack.map((group) => {
           const label = t(group.label, lang);

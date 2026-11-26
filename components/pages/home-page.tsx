@@ -1,4 +1,3 @@
-import { notFound } from 'next/navigation';
 import { Hero } from '@/components/home/hero';
 import { Activity } from '@/components/home/activity';
 import { Built } from '@/components/home/built';
@@ -7,11 +6,9 @@ import { Lab } from '@/components/home/lab';
 import { Education } from '@/components/home/education';
 import { Stack } from '@/components/home/stack';
 import { Contact } from '@/components/home/contact';
-import { getMessages, isLocale } from '@/lib/i18n';
+import { getMessages, type Locale } from '@/lib/i18n';
 
-export default async function Home({ params }: PageProps<'/[lang]'>) {
-  const { lang } = await params;
-  if (!isLocale(lang)) notFound();
+export function HomePage({ lang }: { lang: Locale }) {
   const messages = getMessages(lang);
 
   return (

@@ -36,7 +36,7 @@ The single entry point for HTTP(S) is **Traefik** (currently v3.7.12), running i
 
 I didn't get here alone. I worked out this setup with [Erdal Toprak](https://erdaltoprak.com/): we figured out the provider split, the certificate setup and the middleware chains together, and tested each configuration side by side before it went live.
 
-![Traefik dashboard](media:traefik)
+![Traefik dashboard](media:traefik "no-caption")
 
 ### Two providers
 
@@ -100,7 +100,7 @@ DNS is the one service whose outage the whole household notices immediately, so 
 - the **primary Pi-hole** in Docker on the Raspberry Pi;
 - a **secondary Pi-hole** in its own LXC on Proxmox.
 
-![Pi-hole dashboard](media:pihole)
+![Pi-hole dashboard](media:pihole "no-caption")
 
 The secondary is kept in step by **nebula-sync**, which runs every hour and copies the parts that should match: adlists, allow/deny lists, groups and client assignments, plus local DNS records (hosts and CNAMEs). Settings that should stay per-instance, like DHCP or the resolver configuration, are left alone.
 

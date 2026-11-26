@@ -8,26 +8,23 @@ export const labIntro = {
     en: 'The infrastructure I run at home, and the hardware builds around it.',
     fr: 'L’infrastructure que je fais tourner chez moi, et les projets matériels qui gravitent autour.',
   },
-  /** Lead on the home-page lab section. */
+  /** One-line intro of the home-page lab teaser. */
   homeLead: {
     en: 'I run my own infrastructure at home and write about the builds.',
     fr: 'J’héberge ma propre infrastructure à la maison et je raconte mes réalisations.',
   },
-  /** One-line summary under the home-page lab title. */
+  /** Headline numbers (indexed by site search). */
   summaryLine: {
     en: '14 Zigbee devices · 27 automations · 23 audio players · 14 containers (LXC)',
     fr: '14 appareils Zigbee · 27 automatisations · 23 lecteurs audio · 14 conteneurs (LXC)',
   },
-  hero: {
-    image: 'desk-setup',
-    caption: { en: '~/lab — where it all runs from', fr: '~/lab — d’où tout tourne' },
-  },
+  hero: { image: 'desk-setup' },
 } as const satisfies {
   title: Localized;
   lead: Localized;
   homeLead: Localized;
   summaryLine: Localized;
-  hero: { image: MediaName; caption: Localized };
+  hero: { image: MediaName };
 };
 
 export type LabNode = {
@@ -130,10 +127,8 @@ export type LabTile = {
   post?: string;
   /** Secondary log link (label + post slug). */
   secondaryPost?: { label: Localized; slug: string };
-  /** Shown as a large card in the home-page “Featured builds” row. */
+  /** Shown as a card in the home-page lab teaser. */
   featured?: { summary: Localized; tags: readonly string[] };
-  /** Shown in the home-page compact list with this meta line. */
-  compact?: { title: Localized; meta: Localized };
 };
 
 export const tiles: readonly LabTile[] = [
@@ -176,10 +171,6 @@ export const tiles: readonly LabTile[] = [
       caption: { en: 'Before and after', fr: 'Avant, après' },
     },
     post: 'homelab-one-lxc-per-service',
-    compact: {
-      title: { en: 'The rack', fr: 'Le rack' },
-      meta: { en: 'painted cabinet', fr: 'meuble repeint' },
-    },
   },
   {
     slug: 'smart-usb-kvm',
@@ -268,10 +259,6 @@ export const tiles: readonly LabTile[] = [
     stack: ['ESPHome', 'microWakeWord'],
     media: { main: 'voice-satellite-build', thumbs: ['voice-satellite-mic', 'voice-satellite-amp'] },
     post: 'bilingual-voice-assistant',
-    compact: {
-      title: { en: 'DIY voice satellite', fr: 'Satellite vocal fait maison' },
-      meta: { en: 'ESP32-S3, wake word', fr: 'ESP32-S3, mot d’activation' },
-    },
   },
   {
     slug: 'home-assistant-hub',
@@ -286,10 +273,6 @@ export const tiles: readonly LabTile[] = [
     },
     stack: ['Home Assistant', 'ZHA', 'ZBMINIL2', 'Frigate'],
     post: 'home-assistant-hub',
-    compact: {
-      title: { en: 'Home Assistant hub', fr: 'Le hub Home Assistant' },
-      meta: { en: '14 Zigbee devices · 27 automations', fr: '14 appareils Zigbee · 27 automatisations' },
-    },
   },
   {
     slug: 'bilingual-voice-assistant',
@@ -300,10 +283,6 @@ export const tiles: readonly LabTile[] = [
     },
     stack: ['Wyoming', 'faster-whisper', 'Piper'],
     post: 'bilingual-voice-assistant',
-    compact: {
-      title: { en: 'Bilingual voice assistant', fr: 'Assistant vocal bilingue' },
-      meta: { en: 'FR + EN, local', fr: 'FR + EN, en local' },
-    },
   },
   {
     slug: 'edge-gateway',
@@ -314,10 +293,6 @@ export const tiles: readonly LabTile[] = [
     },
     stack: ['Traefik v3.7', 'Pi-hole', 'Tailscale'],
     post: 'edge-and-network',
-    compact: {
-      title: { en: 'Edge gateway', fr: 'Passerelle d’entrée' },
-      meta: { en: 'Traefik v3.7 · 36 routers', fr: 'Traefik v3.7 · 36 routeurs' },
-    },
   },
   {
     slug: 'one-service-per-lxc',
@@ -328,10 +303,6 @@ export const tiles: readonly LabTile[] = [
     },
     stack: ['Proxmox VE', 'Docker', 'vzdump'],
     post: 'homelab-one-lxc-per-service',
-    compact: {
-      title: { en: 'One service per LXC', fr: 'Un service par LXC' },
-      meta: { en: '14 containers', fr: '14 conteneurs' },
-    },
   },
   {
     slug: 'media-server',
@@ -343,10 +314,6 @@ export const tiles: readonly LabTile[] = [
     stack: ['Jellyfin', 'Docker', 'ZFS'],
     media: { main: 'jellyfin-libraries' },
     post: 'media-and-multiroom-audio',
-    compact: {
-      title: { en: 'Media server', fr: 'Serveur multimédia' },
-      meta: { en: 'Jellyfin in its own LXC', fr: 'Jellyfin dans son propre LXC' },
-    },
   },
   {
     slug: 'speakers',
@@ -358,10 +325,6 @@ export const tiles: readonly LabTile[] = [
     stack: ['ESP32', 'PCM5102', 'I2S', 'A2DP', 'Snapcast', 'MPD'],
     media: { main: 'speakers-wiring', thumbs: ['speakers-dac-pads', 'speakers-box', 'speakers-cr3-front'] },
     post: 'speakers-bluetooth-esp32',
-    compact: {
-      title: { en: 'Wired speakers, Bluetooth brain', fr: 'Enceintes filaires, cerveau Bluetooth' },
-      meta: { en: 'ESP32 + PCM5102', fr: 'ESP32 + PCM5102' },
-    },
   },
   {
     slug: 'observability',
@@ -372,10 +335,6 @@ export const tiles: readonly LabTile[] = [
     },
     stack: ['Prometheus', 'Grafana', 'Python'],
     post: 'observability',
-    compact: {
-      title: { en: 'Observability', fr: 'Observabilité' },
-      meta: { en: 'Prometheus + Grafana', fr: 'Prometheus + Grafana' },
-    },
   },
   {
     slug: 'multiroom-audio',
@@ -385,10 +344,6 @@ export const tiles: readonly LabTile[] = [
       fr: '23 lecteurs entre Snapcast, AirPlay et Cast, plus un client mobile.',
     },
     stack: ['Music Assistant', 'Expo'],
-    compact: {
-      title: { en: 'Multiroom audio', fr: 'Audio multiroom' },
-      meta: { en: '23 players', fr: '23 lecteurs' },
-    },
   },
   {
     slug: 'local-nvr',
@@ -404,27 +359,8 @@ export const tiles: readonly LabTile[] = [
     title: { en: 'Redundant DNS', fr: 'DNS redondant' },
     summary: { en: 'Two synced Pi-holes on separate hosts.', fr: 'Deux Pi-hole synchronisés sur des hôtes séparés.' },
     stack: ['Pi-hole'],
-    compact: {
-      title: { en: 'Redundant DNS', fr: 'DNS redondant' },
-      meta: { en: '2× Pi-hole', fr: '2× Pi-hole' },
-    },
   },
 ];
-
-/** Order of the home-page compact list (matches the canvas). */
-export const compactOrder = [
-  'voice-satellite',
-  'edge-gateway',
-  'one-service-per-lxc',
-  'multiroom-audio',
-  'observability',
-  'bilingual-voice-assistant',
-  'redundant-dns',
-  'rack',
-  'media-server',
-  'speakers',
-  'home-assistant-hub',
-] as const;
 
 export type SelfHostedService = { name: string; purpose: Localized };
 

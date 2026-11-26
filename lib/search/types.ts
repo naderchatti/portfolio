@@ -3,7 +3,7 @@ export const searchKinds = ['page', 'post', 'section', 'project', 'experience', 
 
 export type SearchKind = (typeof searchKinds)[number];
 
-/** One searchable document in `/[lang]/search-index.json`. */
+/** One searchable document in `/search-index.json` (`/fr/search-index.json`). */
 export type SearchDoc = {
   /** Unique within one language. */
   id: string;

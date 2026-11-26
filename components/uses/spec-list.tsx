@@ -2,7 +2,7 @@ import Link from 'next/link';
 import type { UsesItem } from '@/content/uses';
 import { t } from '@/content/types';
 import { uiUses } from '@/content/ui-uses';
-import type { Locale } from '@/lib/i18n';
+import { localeHref, type Locale } from '@/lib/i18n';
 
 const linkClass =
   'inline-flex min-h-11 items-center font-mono text-xs whitespace-nowrap underline underline-offset-[3px] hover:text-muted-foreground sm:min-h-0';
@@ -31,7 +31,7 @@ export function SpecList({ items, lang }: { items: readonly UsesItem[]; lang: Lo
                       <span className="sr-only"> {t(uiUses.newTab, lang)}</span>
                     </a>
                   ) : (
-                    <Link href={`/${lang}${link.href}`} className={`${linkClass} sm:ml-1`}>
+                    <Link href={localeHref(lang, link.href)} className={`${linkClass} sm:ml-1`}>
                       {t(link.label, lang)}
                     </Link>
                   )}

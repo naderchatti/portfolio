@@ -68,7 +68,7 @@ On the Pi and the dev server, **node-exporter** covers the host and **cAdvisor**
 
 **Grafana 11** reads from Prometheus, and both the data source and the dashboard are **provisioned from files**. The "Homelab Overview" dashboard JSON isn't hand-edited either: a small Node script generates it, and Grafana re-reads the provisioning folder every 30 seconds. If I wipe the Grafana volume, the dashboard comes back on the next start.
 
-![Grafana Homelab Overview](media:grafana)
+![Grafana Homelab Overview](media:grafana "no-caption")
 
 The dashboard is one long page with 41 panels grouped in six rows, refreshing every 30 seconds:
 

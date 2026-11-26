@@ -1,17 +1,21 @@
 import type { MetadataRoute } from 'next';
-import { locales, type Locale } from '@/lib/i18n';
+import { defaultLocale, localeHref, locales, type Locale } from '@/lib/i18n';
 import { getAllPosts } from '@/lib/posts';
 import { site } from '@/lib/site';
 
 export const dynamic = 'force-static';
 
-/** Localised top-level pages (paths after `/<lang>`). */
+/** Top-level pages, as locale-free paths (English at the root, French under `/fr`). */
 const PAGES = ['/', '/lab/', '/uses/', '/log/'] as const;
 
-const url = (lang: Locale, path: string) => `${site.url}/${lang}${path}`;
+const url = (lang: Locale, path: string) => `${site.url}${localeHref(lang, path)}`;
 
+/** hreflang alternates; `x-default` points at the English page when there is one. */
 function languages(path: string, available: readonly Locale[]) {
-  return Object.fromEntries(available.map((lang) => [lang, url(lang, path)]));
+  return {
+    ...Object.fromEntries(available.map((lang) => [lang, url(lang, path)])),
+    ...(available.includes(defaultLocale) ? { 'x-default': url(defaultLocale, path) } : {}),
+  };
 }
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {

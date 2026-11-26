@@ -3,7 +3,7 @@ import { ArrowRight } from 'lucide-react';
 import { Picture } from '@/components/media/picture';
 import { findImage } from '@/content/media';
 import { formatPostDate, getLogStrings } from '@/content/ui-log';
-import type { Locale, Messages } from '@/lib/i18n';
+import { localeHref, type Locale, type Messages } from '@/lib/i18n';
 import type { PostMeta } from '@/lib/posts';
 
 export function minutesLabel(messages: Messages, minutes: number): string {
@@ -30,7 +30,7 @@ function PostThumb({ post, lang, className }: { post: PostMeta; lang: Locale; cl
 /** One entry in the log index. The title link stretches over the whole row. */
 export function PostCard({ post, lang, messages }: { post: PostMeta; lang: Locale; messages: Messages }) {
   const ui = getLogStrings(lang);
-  const href = `/${lang}/log/${post.slug}/`;
+  const href = localeHref(lang, `/log/${post.slug}/`);
 
   return (
     <article className="group relative grid gap-2 py-6 has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-offset-4 has-[a:focus-visible]:outline-ring min-[900px]:grid-cols-[120px_minmax(0,1fr)_24px] min-[900px]:items-baseline min-[900px]:gap-6">

@@ -2,7 +2,7 @@ import type { NextConfig } from 'next';
 
 const nextConfig: NextConfig = {
   output: 'export',
-  // `/en/` → out/en/index.html, which Cloudflare Pages serves without redirects.
+  // `/lab/` → out/lab/index.html, `/fr/lab/` → out/fr/lab/index.html: plain static files on Cloudflare Pages.
   trailingSlash: true,
   reactStrictMode: true,
   poweredByHeader: false,

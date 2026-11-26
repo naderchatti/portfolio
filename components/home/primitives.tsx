@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import type { Credit } from '@/content/projects';
 import { t } from '@/content/types';
 import type { Locale } from '@/lib/i18n';
+import { PathLabel } from '@/components/ui/path-label';
 import { cn } from '@/lib/utils';
 
 /** Corner registration marks around a framed box (decorative). */
@@ -17,28 +18,15 @@ export function CornerTicks() {
   );
 }
 
-/** `~/built · 01` mono breadcrumb. */
-export function PathLabel({ path, index, className }: { path: string; index?: string; className?: string }) {
-  return (
-    <p className={cn('font-mono text-[13px] text-muted-foreground', className)}>
-      <span className="font-medium text-foreground">~</span>/{path}
-      {index ? <span> · {index}</span> : null}
-    </p>
-  );
-}
-
 type SectionProps = {
   id: string;
-  index: string;
   title: string;
-  /** Mono tag on the right of the header (e.g. “personal”). */
-  tag?: string;
   lead?: string;
   children: ReactNode;
   className?: string;
 };
 
-export function Section({ id, index, title, tag, lead, children, className }: SectionProps) {
+export function Section({ id, title, lead, children, className }: SectionProps) {
   const titleId = `${id}-title`;
   return (
     <section
@@ -46,15 +34,12 @@ export function Section({ id, index, title, tag, lead, children, className }: Se
       aria-labelledby={titleId}
       className={cn('scroll-mt-16 border-b py-14 sm:py-20', className)}
     >
-      <div className="mb-7 flex flex-col items-center gap-4 text-center sm:flex-row sm:flex-wrap sm:items-end sm:justify-between sm:text-left">
-        <div>
-          <PathLabel path={id} index={index} />
-          <h2 id={titleId} className="mt-1.5 text-3xl font-semibold tracking-[-0.03em] text-balance">
-            {title}
-          </h2>
-          {lead ? <p className="mt-1.5 text-[15px] text-muted-foreground">{lead}</p> : null}
-        </div>
-        {tag ? <span className="font-mono text-xs text-muted-foreground">{tag}</span> : null}
+      <div className="mb-7 text-center sm:text-left">
+        <PathLabel path={id} />
+        <h2 id={titleId} className="mt-1.5 text-3xl font-semibold tracking-[-0.03em] text-balance">
+          {title}
+        </h2>
+        {lead ? <p className="mt-1.5 text-[15px] text-muted-foreground">{lead}</p> : null}
       </div>
       {children}
     </section>

@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { locales, localizePath, type Locale } from '@/lib/i18n';
+import { localeHref, locales, localizePath, type Locale } from '@/lib/i18n';
 import { cn } from '@/lib/utils';
 
 type LocaleSwitchProps = {
@@ -14,7 +14,7 @@ type LocaleSwitchProps = {
 
 /** Segmented EN/FR control. Each option is a plain link to the same path in that locale. */
 export function LocaleSwitch({ locale, label, names, className }: LocaleSwitchProps) {
-  const pathname = usePathname() ?? `/${locale}/`;
+  const pathname = usePathname() ?? localeHref(locale);
 
   return (
     <nav aria-label={label} className={cn('inline-flex rounded-lg bg-secondary p-[3px]', className)}>

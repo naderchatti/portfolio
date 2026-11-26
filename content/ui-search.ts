@@ -5,7 +5,6 @@ import type { SearchKind } from '@/lib/search/types';
 const strings = {
   en: {
     open: 'Search the site',
-    trigger: 'Search…',
     title: 'Search',
     description: 'Search posts, projects, the lab and the setup, or jump to a section.',
     placeholder: 'Search posts, projects, lab…',
@@ -31,7 +30,6 @@ const strings = {
   },
   fr: {
     open: 'Rechercher sur le site',
-    trigger: 'Rechercher…',
     title: 'Recherche',
     description: 'Rechercher dans les articles, les projets, le lab et le setup, ou aller à une section.',
     placeholder: 'Articles, projets, lab…',

@@ -1,7 +1,7 @@
 import type { MediaName, VideoName } from './media';
 import type { Localized, Text } from './types';
 
-/** `href` starting with `/` is locale-relative: prefix it with `/${lang}`. */
+/** `href` starting with `/` is locale-free: resolve it with `localeHref(lang, href)`. */
 type UsesLink = { label: Localized; href: string; external?: boolean };
 
 export type UsesItem = { label: Localized; value: Text; link?: UsesLink };

@@ -1,7 +1,7 @@
 import { Rss } from 'lucide-react';
 import { SocialIcon } from '@/components/icons';
 import { NavLinks } from '@/components/layout/active-nav';
-import type { Locale, Messages } from '@/lib/i18n';
+import { localeHref, type Locale, type Messages } from '@/lib/i18n';
 import { socials } from '@/lib/site';
 
 type SiteFooterProps = {
@@ -27,7 +27,7 @@ export function SiteFooter({ locale, messages }: SiteFooterProps) {
               linkClassName={`${linkClass} data-[active]:text-foreground`}
             />
             <li>
-              <a href={`/${locale}/log/rss.xml`} className={linkClass}>
+              <a href={localeHref(locale, '/log/rss.xml')} className={linkClass}>
                 <Rss aria-hidden="true" className="size-3.5" />
                 {messages.footer.rss}
               </a>
@@ -35,10 +35,7 @@ export function SiteFooter({ locale, messages }: SiteFooterProps) {
           </ul>
         </nav>
         <div className="flex flex-col items-center gap-4 sm:flex-row sm:flex-wrap">
-          <div className="flex flex-col items-center gap-1 font-mono sm:flex-row sm:gap-4">
-            <span>{messages.footer.copyright.replace('{year}', String(year))}</span>
-            <span aria-hidden="true">{messages.footer.tagline}</span>
-          </div>
+          <p className="font-mono">{messages.footer.copyright.replace('{year}', String(year))}</p>
           <ul aria-label={messages.a11y.socialNav} className="flex flex-wrap items-center justify-center gap-1 sm:ml-auto">
             {socials.map((social) => {
               const label = social.key === 'email' ? messages.footer.email : social.label;

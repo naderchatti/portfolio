@@ -1,7 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { Logo } from '@/components/logo';
 import { Picture } from '@/components/media/picture';
 import { Zoomable } from '@/components/media/zoomable';
 import { minutesLabel } from '@/components/log/post-card';
@@ -10,45 +9,34 @@ import { TableOfContents } from '@/components/log/toc';
 import { mdxComponents } from '@/components/mdx/mdx-components';
 import { findImage } from '@/content/media';
 import { formatPostDate, getLogStrings } from '@/content/ui-log';
-import { getMessages, isLocale, locales, otherLocale } from '@/lib/i18n';
+import { getMessages, localeHref, otherLocale, pageAlternates, type Locale } from '@/lib/i18n';
 import { getAdjacentPosts, getAllPosts, getPost } from '@/lib/posts';
 import { site } from '@/lib/site';
 
-export const dynamicParams = false;
-
-export async function generateStaticParams() {
-  const params = await Promise.all(
-    locales.map(async (lang) => (await getAllPosts(lang)).map((post) => ({ lang, slug: post.slug }))),
-  );
-  return params.flat();
+/** `generateStaticParams` for one locale's `log/[slug]` route. */
+export async function postParams(lang: Locale): Promise<{ slug: string }[]> {
+  return (await getAllPosts(lang)).map((post) => ({ slug: post.slug }));
 }
 
-export async function generateMetadata({ params }: PageProps<'/[lang]/log/[slug]'>): Promise<Metadata> {
-  const { lang, slug } = await params;
-  if (!isLocale(lang)) return {};
+export async function postMetadata(lang: Locale, slug: string): Promise<Metadata> {
   const post = await getPost(slug, lang);
   if (!post) return {};
   const other = otherLocale(lang);
   const translated = (await getAllPosts(other)).some((entry) => entry.slug === slug);
-  const path = (locale: string) => `/${locale}/log/${slug}/`;
+  const path = `/log/${slug}/`;
   const image = { url: `/og/${lang}/${slug}.png`, width: 1200, height: 630, alt: post.title };
 
   return {
     title: post.title,
     description: post.summary,
-    alternates: {
-      canonical: path(lang),
-      languages: translated
-        ? { [lang]: path(lang), [other]: path(other), 'x-default': path('en') }
-        : { [lang]: path(lang) },
-    },
+    alternates: pageAlternates(lang, path, translated ? [lang, other] : [lang]),
     openGraph: {
       type: 'article',
       siteName: site.name,
       locale: lang === 'fr' ? 'fr_FR' : 'en_US',
       title: post.title,
       description: post.summary,
-      url: path(lang),
+      url: localeHref(lang, path),
       images: [image],
       ...(post.date ? { publishedTime: post.date } : {}),
       authors: [site.name],
@@ -67,9 +55,7 @@ function sourceLabel(url: string): string {
   }
 }
 
-export default async function PostPage({ params }: PageProps<'/[lang]/log/[slug]'>) {
-  const { lang, slug } = await params;
-  if (!isLocale(lang)) notFound();
+export async function PostPage({ lang, slug }: { lang: Locale; slug: string }) {
   const post = await getPost(slug, lang);
   if (!post) notFound();
   const messages = getMessages(lang);
@@ -88,7 +74,7 @@ export default async function PostPage({ params }: PageProps<'/[lang]/log/[slug]
     <article className="mx-auto max-w-[1080px] px-4 pb-20 sm:px-8">
       <header className="border-b pt-14 pb-9 text-center sm:pt-16 sm:text-left">
         <p className="font-mono text-[13px] break-all text-muted-foreground">
-          <Link href={`/${lang}/log/`} className="rounded-sm hover:text-foreground">
+          <Link href={localeHref(lang, '/log/')} className="rounded-sm hover:text-foreground">
             <span className="font-medium text-foreground">~</span>/log
           </Link>{' '}
           / {post.slug}
@@ -107,7 +93,7 @@ export default async function PostPage({ params }: PageProps<'/[lang]/log/[slug]
           <span>{minutesLabel(messages, post.readingMinutes)}</span>
           <Dot />
           <Link
-            href={`/${lang}/log/?category=${post.category}`}
+            href={localeHref(lang, `/log/?category=${post.category}`)}
             className="inline-flex items-center rounded-md border px-2.5 py-0.5 font-sans text-xs font-semibold text-foreground hover:bg-secondary"
           >
             {ui.categories[post.category]}
@@ -163,7 +149,7 @@ export default async function PostPage({ params }: PageProps<'/[lang]/log/[slug]
             <nav aria-label={ui.postNav} className="mt-12 grid max-w-[68ch] gap-3 sm:grid-cols-2">
               {previous ? (
                 <Link
-                  href={`/${lang}/log/${previous.slug}/`}
+                  href={localeHref(lang, `/log/${previous.slug}/`)}
                   rel="prev"
                   className="flex min-h-11 flex-col gap-1 rounded-card border p-4 transition-colors hover:bg-secondary"
                 >
@@ -175,7 +161,7 @@ export default async function PostPage({ params }: PageProps<'/[lang]/log/[slug]
               )}
               {next ? (
                 <Link
-                  href={`/${lang}/log/${next.slug}/`}
+                  href={localeHref(lang, `/log/${next.slug}/`)}
                   rel="next"
                   className="flex min-h-11 flex-col gap-1 rounded-card border p-4 text-right transition-colors hover:bg-secondary"
                 >
@@ -186,15 +172,10 @@ export default async function PostPage({ params }: PageProps<'/[lang]/log/[slug]
             </nav>
           ) : null}
 
-          <footer className="mt-12 flex max-w-[68ch] flex-wrap items-center justify-center gap-3.5 border-t pt-6 text-center sm:flex-nowrap sm:justify-start sm:text-left">
-            <Logo className="size-10 shrink-0" />
-            <div>
-              <p className="font-semibold">{site.name}</p>
-              <p className="font-mono text-xs text-muted-foreground">{ui.endOfEntry}</p>
-            </div>
+          <footer className="mt-12 flex max-w-[68ch] justify-center border-t pt-6 sm:justify-start">
             <Link
-              href={`/${lang}/log/`}
-              className="inline-flex min-h-11 items-center rounded-lg border px-4 text-sm font-medium transition-colors hover:bg-secondary sm:ml-auto sm:min-h-9"
+              href={localeHref(lang, '/log/')}
+              className="inline-flex min-h-11 items-center rounded-lg border px-4 text-sm font-medium transition-colors hover:bg-secondary sm:min-h-9"
             >
               {ui.allEntries}
             </Link>
