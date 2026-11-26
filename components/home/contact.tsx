@@ -1,7 +1,8 @@
 import { Mail } from 'lucide-react';
 import { SocialIcon } from '@/components/icons';
 import { Button } from '@/components/ui/button';
-import { CornerTicks, PathLabel } from '@/components/home/primitives';
+import { CornerTicks } from '@/components/home/primitives';
+import { PathLabel } from '@/components/ui/path-label';
 import { profile, socials } from '@/content/site';
 import { t } from '@/content/types';
 import { uiHome } from '@/content/ui-home';
@@ -17,7 +18,7 @@ export function Contact({ lang, messages }: ContactProps) {
       <div className="relative grid items-center gap-6 rounded-card border bg-card p-6 text-center sm:p-8 min-[900px]:grid-cols-[minmax(0,1fr)_auto] min-[900px]:text-left">
         <CornerTicks />
         <div>
-          <PathLabel path={t(uiHome.contact.breadcrumb, lang)} index="06" />
+          <PathLabel path={t(uiHome.contact.breadcrumb, lang)} />
           <h2 id="contact-title" className="mt-1.5 text-3xl font-semibold tracking-[-0.03em] text-balance">
             {t(profile.contact.title, lang)}
           </h2>

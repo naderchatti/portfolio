@@ -7,7 +7,7 @@ import { tiles, type LabTile } from '@/content/lab';
 import { getImage, type MediaName } from '@/content/media';
 import { t } from '@/content/types';
 import { uiLab } from '@/content/ui-lab';
-import type { Locale } from '@/lib/i18n';
+import { localeHref, type Locale } from '@/lib/i18n';
 import { cn } from '@/lib/utils';
 
 /**
@@ -172,7 +172,7 @@ function BuildTile({
             {links.map((link) => (
               <Link
                 key={link.href}
-                href={`/${lang}/log/${link.href}/`}
+                href={localeHref(lang, `/log/${link.href}/`)}
                 className="inline-flex min-h-11 items-center gap-1.5 rounded-md text-[13px] font-medium underline-offset-4 hover:underline sm:min-h-8"
               >
                 {link.label}

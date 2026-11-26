@@ -7,16 +7,19 @@ Personal site of Nader Chatti — bilingual (EN/FR), statically exported and hos
 - Next.js 16 (App Router, `output: 'export'`), React 19, TypeScript (strict)
 - Tailwind CSS v4 (CSS-first tokens in `app/globals.css`), shadcn/ui (new-york, zinc), lucide-react
 - Geist / Geist Mono via the `geist` package, `next-themes` (light/dark/system, black-first)
-- i18n: the URL is the source of truth (`/en/…`, `/fr/…`); UI strings live in `messages/*.json`
+- i18n: the URL is the source of truth — English at the root (`/`, `/lab/`, `/log/<slug>/`), French under `/fr/`
+  (`/fr/`, `/fr/lab/`, …). UI strings live in `messages/*.json`; build locale paths with `localeHref()` from `lib/i18n.ts`.
+- Routes: two route groups with their own root layout — `app/(en)/…` (`<html lang="en">`) and `app/(fr)/fr/…`
+  (`<html lang="fr">`). Each route file is a thin wrapper around the shared page in `components/pages/`.
 
 ## Scripts
 
 | Command          | What it does                                                   |
 | ---------------- | -------------------------------------------------------------- |
-| `pnpm dev`       | Next dev server (`/` shows a static language fallback)         |
+| `pnpm dev`       | Next dev server                                                |
 | `pnpm build`     | Static export to `out/`                                        |
 | `pnpm start`     | Serve `out/` locally with `serve`                              |
-| `pnpm preview`   | Serve `out/` with `wrangler pages dev` (runs `functions/` too) |
+| `pnpm preview`   | Serve `out/` with `wrangler pages dev` (runs `functions/` and `_redirects`) |
 | `pnpm lint`      | ESLint 9 flat config (`eslint.config.mjs`)                     |
 | `pnpm typecheck` | Route type generation + `tsc` for the app and Pages Functions  |
 | `pnpm media`     | Rebuild `public/media` (AVIF/WebP) + `content/media.generated.ts` from `MEDIA_SRC` |
@@ -38,9 +41,11 @@ Icons (`app/icon.svg`, `app/favicon.ico`, `app/apple-icon.png`, `public/icon-*.p
 - Build command: `pnpm install && pnpm build`
 - Output directory: `out`
 - Environment variable: `NODE_VERSION=22`
-- `functions/index.ts` handles `/` only: 302 to `/fr/` when `Accept-Language` starts with `fr`, otherwise `/en/`
-  (`Vary: Accept-Language`). Every other path is a static file; `public/_headers` sets security headers and
-  immutable caching for `/_next/static/*`.
+- No language redirect: `/` is the English home page, `/fr/` the French one. Pages are static files;
+  `public/_headers` sets security headers and immutable caching for `/_next/static/*`.
+- `public/_redirects` 301s the former English prefix to the root: `/en`, `/en/` → `/`, `/en/*` → `/:splat`.
+  Plain static servers (`pnpm start`, `python -m http.server`) ignore it; check it with `pnpm preview` or on a
+  Pages preview deployment.
 
 ## Live GitHub activity
 

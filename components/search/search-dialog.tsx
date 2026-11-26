@@ -11,7 +11,7 @@ import { SocialIcon } from '@/components/icons';
 import { SearchResult } from '@/components/search/search-result';
 import { navHref, navItems } from '@/components/layout/nav';
 import type { SearchStrings } from '@/content/ui-search';
-import { localizePath, otherLocale, type Locale, type Messages } from '@/lib/i18n';
+import { localeHref, localizePath, otherLocale, type Locale, type Messages } from '@/lib/i18n';
 import { loadEngine, search, type SearchEngine, type SearchGroup } from '@/lib/search/engine';
 import { fold, tokenize } from '@/lib/search/normalize';
 import { socials } from '@/lib/site';
@@ -71,7 +71,7 @@ function prefersReducedMotion(): boolean {
 
 export function SearchDialog({ open, onOpenChange, locale, messages, strings }: SearchDialogProps) {
   const router = useRouter();
-  const pathname = usePathname() ?? `/${locale}/`;
+  const pathname = usePathname() ?? localeHref(locale);
   const { setTheme } = useTheme();
   const [query, setQuery] = useState('');
   const [selected, setSelected] = useState('');
@@ -139,11 +139,14 @@ export function SearchDialog({ open, onOpenChange, locale, messages, strings }: 
     body = (
       <>
         <CommandGroup heading={strings.navigate}>
-          {navItems.map((item) => (
-            <CommandItem key={item.key} value={`nav:${item.key}`} onSelect={() => go(navHref(locale, item))}>
+          <CommandItem value="nav:home" onSelect={() => go(localeHref(locale))}>
+            <Hash aria-hidden="true" />
+            <span>{messages.nav.home}</span>
+          </CommandItem>
+          {navItems.map((key) => (
+            <CommandItem key={key} value={`nav:${key}`} onSelect={() => go(navHref(locale, key))}>
               <Hash aria-hidden="true" />
-              <span>{messages.nav[item.key]}</span>
-              <span className="ml-auto font-mono text-xs text-muted-foreground">{item.index}</span>
+              <span>{messages.nav[key]}</span>
             </CommandItem>
           ))}
         </CommandGroup>

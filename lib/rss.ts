@@ -1,14 +1,7 @@
 import { getLogStrings } from '@/content/ui-log';
-import { getMessages, isLocale, locales } from '@/lib/i18n';
+import { getMessages, localeHref, type Locale } from '@/lib/i18n';
 import { getAllPosts } from '@/lib/posts';
 import { site } from '@/lib/site';
-
-export const dynamic = 'force-static';
-export const dynamicParams = false;
-
-export function generateStaticParams() {
-  return locales.map((lang) => ({ lang }));
-}
 
 function escape(value: string): string {
   return value
@@ -19,19 +12,17 @@ function escape(value: string): string {
     .replace(/'/g, '&apos;');
 }
 
-/** RSS 2.0 feed of the published posts in one language (`/en/log/rss.xml`, `/fr/log/rss.xml`). */
-export async function GET(_request: Request, { params }: RouteContext<'/[lang]/log/rss.xml'>) {
-  const { lang } = await params;
-  if (!isLocale(lang)) return new Response('Not found', { status: 404 });
+/** RSS 2.0 feed of the published posts in one language (`/log/rss.xml`, `/fr/log/rss.xml`). */
+export async function rssFeed(lang: Locale): Promise<Response> {
   const messages = getMessages(lang);
   const ui = getLogStrings(lang);
   const posts = await getAllPosts(lang, { includeDrafts: false });
-  const home = `${site.url}/${lang}/log/`;
-  const self = `${site.url}/${lang}/log/rss.xml`;
+  const home = `${site.url}${localeHref(lang, '/log/')}`;
+  const self = `${site.url}${localeHref(lang, '/log/rss.xml')}`;
 
   const items = posts
     .map((post) => {
-      const url = `${site.url}/${lang}/log/${post.slug}/`;
+      const url = `${site.url}${localeHref(lang, `/log/${post.slug}/`)}`;
       return [
         '    <item>',
         `      <title>${escape(post.title)}</title>`,

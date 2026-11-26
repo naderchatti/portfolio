@@ -1,5 +1,5 @@
 #!/usr/bin/env -S pnpm exec tsx
-// Builds the site search index (the same one `app/[lang]/search-index.json/route.ts` emits during `next build`)
+// Builds the site search index (the same one `app/(en)/search-index.json/route.ts` and its `/fr` twin emits during `next build`)
 // and checks it: every post `##` anchor must be indexed with the id the post page renders. Prints per-language stats.
 // Usage: `pnpm search:index` (add `--write <dir>` to dump `<dir>/<lang>.json` for inspection).
 import { mkdir, writeFile } from 'node:fs/promises';

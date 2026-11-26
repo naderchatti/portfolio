@@ -8,4 +8,4 @@ export const site = {
   email: profile.email,
 } as const;
 
-export type NavKey = 'built' | 'experience' | 'lab' | 'log' | 'uses';
+export type NavKey = 'lab' | 'log' | 'uses';

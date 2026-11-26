@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { ArrowLeft } from 'lucide-react';
 import { Logo } from '@/components/logo';
 import { buttonVariants } from '@/components/ui/button';
-import type { Locale, Messages } from '@/lib/i18n';
+import { localeHref, type Locale, type Messages } from '@/lib/i18n';
 
 type NotFoundViewProps = {
   locale: Locale;
@@ -18,7 +18,7 @@ export function NotFoundView({ locale, messages }: NotFoundViewProps) {
       </p>
       <h1 className="mt-3 text-4xl font-semibold tracking-[-0.04em] sm:text-5xl">{messages.title}</h1>
       <p className="mt-4 max-w-md text-muted-foreground">{messages.description}</p>
-      <Link href={`/${locale}/`} className={buttonVariants({ className: 'mt-8 min-h-11 sm:min-h-9' })}>
+      <Link href={localeHref(locale)} className={buttonVariants({ className: 'mt-8 min-h-11 sm:min-h-9' })}>
         <ArrowLeft aria-hidden="true" />
         {messages.home}
       </Link>

@@ -1,6 +1,7 @@
 import MiniSearch, { type SearchResult } from 'minisearch';
 import { fold, tokenize } from '@/lib/search/normalize';
 import { searchKinds, type SearchDoc, type SearchIndexFile, type SearchKind } from '@/lib/search/types';
+import { localeHref, type Locale } from '@/lib/i18n';
 
 export type SearchEngine = {
   docs: Map<string, SearchDoc>;
@@ -81,11 +82,11 @@ export function search(engine: SearchEngine, query: string): SearchGroup[] {
 
 const engines = new Map<string, Promise<SearchEngine>>();
 
-/** Fetches and indexes `/[lang]/search-index.json` once per language; a failed load can be retried. */
-export function loadEngine(lang: string): Promise<SearchEngine> {
+/** Fetches and indexes `/search-index.json` (`/fr/search-index.json`) once per language; a failed load can be retried. */
+export function loadEngine(lang: Locale): Promise<SearchEngine> {
   const cached = engines.get(lang);
   if (cached) return cached;
-  const pending = fetch(`/${lang}/search-index.json`)
+  const pending = fetch(localeHref(lang, '/search-index.json'))
     .then((response) => {
       if (!response.ok) throw new Error(`search index: HTTP ${response.status}`);
       return response.json() as Promise<SearchIndexFile>;

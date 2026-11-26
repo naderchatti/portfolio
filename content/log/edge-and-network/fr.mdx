@@ -37,7 +37,7 @@ Le point d'entrée unique pour le HTTP(S), c'est **Traefik** (actuellement en v3
 
 Je n'y suis pas arrivé seul. J'ai mis au point cette configuration avec [Erdal Toprak](https://erdaltoprak.com/) : nous avons trouvé ensemble le découpage des providers, la mise en place des certificats et les chaînes de middlewares, et testé chaque configuration côte à côte avant sa mise en service.
 
-![Tableau de bord Traefik](media:traefik)
+![Tableau de bord Traefik](media:traefik "no-caption")
 
 ### Deux providers
 
@@ -101,7 +101,7 @@ Le DNS est le seul service dont toute la maison remarque la panne immédiatement
 - le **Pi-hole principal** dans Docker sur le Raspberry Pi ;
 - un **Pi-hole secondaire** dans son propre LXC sur Proxmox.
 
-![Tableau de bord Pi-hole](media:pihole)
+![Tableau de bord Pi-hole](media:pihole "no-caption")
 
 Le secondaire est tenu à jour par **nebula-sync**, qui tourne toutes les heures et copie ce qui doit être identique : listes de blocage, listes d'autorisation et de refus, groupes et affectations de clients, plus les enregistrements DNS locaux (hôtes et CNAME). Les réglages qui doivent rester propres à chaque instance, comme le DHCP ou la configuration du résolveur, ne sont pas touchés.
 

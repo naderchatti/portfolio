@@ -3,7 +3,7 @@ import Link from 'next/link';
 import './globals.css';
 import { fontVariables } from './fonts';
 import { Logo } from '@/components/logo';
-import { getMessages, locales } from '@/lib/i18n';
+import { getMessages, localeHref, locales } from '@/lib/i18n';
 import { themeScript } from '@/lib/theme-script';
 
 export const metadata: Metadata = {
@@ -40,7 +40,7 @@ export default function GlobalNotFound() {
             {locales.map((locale) => (
               <li key={locale}>
                 <Link
-                  href={`/${locale}/`}
+                  href={localeHref(locale)}
                   hrefLang={locale}
                   lang={locale}
                   className="inline-flex min-h-11 items-center rounded-lg border bg-background px-4 text-sm font-medium transition-colors hover:bg-secondary sm:min-h-9"

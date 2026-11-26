@@ -16,12 +16,7 @@ type BuiltProps = { lang: Locale; messages: Messages };
 
 export function Built({ lang, messages }: BuiltProps) {
   return (
-    <Section
-      id="built"
-      index="01"
-      title={messages.sections.built.title}
-      tag={messages.sections.built.tag}
-    >
+    <Section id="built" title={messages.sections.built.title}>
       <ul aria-label={t(uiHome.built.list, lang)} className="flex flex-col">
         {projects.map((project) => (
           <ProjectRow key={project.slug} project={project} lang={lang} messages={messages} />
@@ -129,17 +124,16 @@ function ProjectMedia({ project, lang }: { project: Project; lang: Locale }) {
     // The frame follows the screenshot's own aspect, so wide composites are never cropped.
     const style = { aspectRatio: `${dark.width} / ${dark.height}` };
     const sizes = '(min-width: 640px) 520px, calc(100vw - 32px)';
-    const caption = t(media.caption, lang);
     const zoomed = (name: typeof media.dark, className: string) => {
       const image = getImage(name);
       return (
-        <Zoomable image={image} lang={lang} group={group} caption={`${project.name} · ${caption}`} className={cn('rounded-card', className)}>
+        <Zoomable image={image} lang={lang} group={group} caption={project.name} className={cn('rounded-card', className)}>
           <Picture image={image} lang={lang} fit="contain" sizes={sizes} className={frame} style={style} />
         </Zoomable>
       );
     };
     return (
-      <figure className="mt-3.5 mb-1 flex max-w-[520px] flex-col gap-1.5">
+      <div className="mt-3.5 mb-1 flex max-w-[520px] flex-col">
         {media.light ? (
           <>
             {zoomed(media.light, 'dark:hidden')}
@@ -148,8 +142,7 @@ function ProjectMedia({ project, lang }: { project: Project; lang: Locale }) {
         ) : (
           zoomed(media.dark, '')
         )}
-        <figcaption className="font-mono text-[11.5px] text-muted-foreground">{t(media.caption, lang)}</figcaption>
-      </figure>
+      </div>
     );
   }
 

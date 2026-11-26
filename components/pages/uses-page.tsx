@@ -1,6 +1,5 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { notFound } from 'next/navigation';
 import { FramedImage } from '@/components/ui/framed-image';
 import { PageHeader } from '@/components/ui/page-header';
 import { PathLabel } from '@/components/ui/path-label';
@@ -8,44 +7,31 @@ import { UsesSection } from '@/components/uses/uses-section';
 import { t } from '@/content/types';
 import { uiUses } from '@/content/ui-uses';
 import { usesIntro, usesSections } from '@/content/uses';
-import { isLocale, locales } from '@/lib/i18n';
+import { localeHref, pageAlternates, type Locale } from '@/lib/i18n';
 import { site } from '@/lib/site';
 
-export const dynamicParams = false;
-
-export function generateStaticParams() {
-  return locales.map((lang) => ({ lang }));
-}
-
-export async function generateMetadata({ params }: PageProps<'/[lang]/uses'>): Promise<Metadata> {
-  const { lang } = await params;
-  if (!isLocale(lang)) return {};
+export function usesMetadata(lang: Locale): Metadata {
   const title = t(usesIntro.title, lang);
   const description = t(uiUses.metaDescription, lang);
   const image = { url: `/og/${lang}/uses.png`, width: 1200, height: 630, alt: title };
   return {
     title,
     description,
-    alternates: {
-      canonical: `/${lang}/uses/`,
-      languages: { en: '/en/uses/', fr: '/fr/uses/', 'x-default': '/en/uses/' },
-    },
+    alternates: pageAlternates(lang, '/uses/'),
     openGraph: {
       type: 'website',
       siteName: site.name,
       locale: lang === 'fr' ? 'fr_FR' : 'en_US',
       title: `${title} — ${site.name}`,
       description,
-      url: `/${lang}/uses/`,
+      url: localeHref(lang, '/uses/'),
       images: [image],
     },
     twitter: { card: 'summary_large_image', title: `${title} — ${site.name}`, description, images: [image.url] },
   };
 }
 
-export default async function UsesPage({ params }: PageProps<'/[lang]/uses'>) {
-  const { lang } = await params;
-  if (!isLocale(lang)) notFound();
+export function UsesPage({ lang }: { lang: Locale }) {
 
   return (
     <div className="mx-auto max-w-[1120px] px-4 sm:px-8">
@@ -81,7 +67,7 @@ export default async function UsesPage({ params }: PageProps<'/[lang]/uses'>) {
             <p>{t(usesIntro.home.lead, lang)}</p>
           </div>
           <Link
-            href={`/${lang}/lab/`}
+            href={localeHref(lang, '/lab/')}
             className="inline-flex min-h-11 items-center font-medium underline underline-offset-4 hover:text-muted-foreground"
           >
             {t(usesIntro.home.link, lang)}

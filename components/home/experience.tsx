@@ -10,12 +10,7 @@ type ExperienceProps = { lang: Locale; messages: Messages };
 
 export function Experience({ lang, messages }: ExperienceProps) {
   return (
-    <Section
-      id="experience"
-      index="02"
-      title={messages.sections.experience.title}
-      tag={messages.sections.experience.tag}
-    >
+    <Section id="experience" title={messages.sections.experience.title}>
       <ol
         aria-label={t(uiHome.experience.list, lang)}
         className="relative before:absolute before:top-1.5 before:bottom-1.5 before:left-[5px] before:w-px before:bg-border"

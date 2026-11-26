@@ -9,7 +9,7 @@ import matter from 'gray-matter';
 import { generatedImages, generatedVideos } from '../content/media.generated';
 import { findImage } from '../content/media';
 import { projects } from '../content/projects';
-import { labIntro, nodes, tiles, compactOrder, screens } from '../content/lab';
+import { labIntro, nodes, tiles, screens } from '../content/lab';
 import { usesIntro, usesSections } from '../content/uses';
 import { activity } from '../content/activity';
 import { extractRefs } from '../lib/mdx/remark-media-refs';
@@ -88,11 +88,6 @@ for (const tile of tiles) {
   for (const slug of [tile.post, tile.secondaryPost?.slug]) {
     if (slug && !allPosts.has(slug)) errors.push(`lab tile ${tile.slug}: unknown post "${slug}"`);
   }
-}
-const tileSlugs = new Set(tiles.map((t) => t.slug));
-for (const slug of compactOrder) {
-  if (!tileSlugs.has(slug)) errors.push(`lab compactOrder: unknown tile "${slug}"`);
-  else if (!tiles.find((t) => t.slug === slug)?.compact) errors.push(`lab tile ${slug}: in compactOrder without "compact"`);
 }
 screens.forEach((s) => refImage(s.image, 'lab screens'));
 usesIntro.figures.forEach((f) => refImage(f.image, 'uses intro'));

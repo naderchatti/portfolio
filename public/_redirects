@@ -1,0 +1,4 @@
+# Old locale prefix: English now lives at the root.
+/en / 301
+/en/ / 301
+/en/* /:splat 301
